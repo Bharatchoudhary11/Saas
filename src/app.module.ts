@@ -5,6 +5,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TasksModule } from './tasks/tasks.module';
 import { TenantMiddleware } from './common/middleware/tenant.middleware';
+import { EmployeesModule } from './employees/employees.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { TenantMiddleware } from './common/middleware/tenant.middleware';
       },
     }),
     TasksModule,
+    EmployeesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -31,6 +31,14 @@ A production-style NestJS service that exposes CRUD endpoints for lightweight ta
    ```
    The server boots on `http://localhost:3000/api` by default.
 
+### Multi-tenant header requirement
+Every request (except `GET /api/health`) must include an `x-tenant-id` header. Without it, the API responds with `400 Tenant ID is required`.
+
+```bash
+curl http://localhost:3000/api/health
+curl http://localhost:3000/api/employees -H 'x-tenant-id: demo-tenant'
+```
+
 ## Available npm Scripts
 | Command | Description |
 | --- | --- |
@@ -67,8 +75,9 @@ All routes are prefixed with `/api` (see `main.ts`).
 | `GET /api/tasks/:id` | Fetch a single task by UUID. |
 | `PATCH /api/tasks/:id` | Update any subset of `title`, `description`, or `status`. |
 | `DELETE /api/tasks/:id` | Remove a task. |
+| `GET /api/employees` | Paginated employees listing with `page`, `limit`, `search`, `department`, `sortBy`, `order` query params. (Requires `x-tenant-id`.) |
 
-### Sample Request
+### Sample Requests
 ```bash
 curl -X POST http://localhost:3000/api/tasks \
   -H 'Content-Type: application/json' \
@@ -76,6 +85,9 @@ curl -X POST http://localhost:3000/api/tasks \
     "title": "Draft README",
     "description": "Describe how to run the NestJS service"
   }'
+
+curl 'http://localhost:3000/api/employees?search=ali&sortBy=salary&order=DESC' \
+  -H 'x-tenant-id: demo-tenant'
 ```
 
 ### Task Entity Shape
