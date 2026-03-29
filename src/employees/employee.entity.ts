@@ -1,5 +1,15 @@
-import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { LeaveRequest } from './leave-request.entity';
+import { Department } from './department.entity';
 
 @Entity({ name: 'employees' })
 export class Employee {
@@ -17,6 +27,19 @@ export class Employee {
 
   @Column({ length: 120, nullable: true })
   jobTitle?: string | null;
+
+  @Column({ default: true })
+  isActive!: boolean;
+
+  @Column({ type: 'numeric', precision: 12, scale: 2, default: 0 })
+  salary!: number;
+
+  @ManyToOne(() => Department, (department) => department.employees, {
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
+  @JoinColumn({ name: 'department_id' })
+  department?: Department | null;
 
   @OneToMany(() => LeaveRequest, (leaveRequest) => leaveRequest.employee, {
     cascade: ['insert', 'update', 'remove'],
